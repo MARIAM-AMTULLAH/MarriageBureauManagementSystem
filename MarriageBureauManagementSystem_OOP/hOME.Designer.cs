@@ -145,7 +145,7 @@
             this.button7.Name = "button7";
             this.button7.Size = new System.Drawing.Size(228, 27);
             this.button7.TabIndex = 16;
-            this.button7.Text = "SEND REQUEST";
+            this.button7.Text = "MY REQUESTS";
             this.button7.UseVisualStyleBackColor = false;
             this.button7.Click += new System.EventHandler(this.button7_Click);
             // 
@@ -236,6 +236,7 @@
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "hOME";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "hOME";
             this.Load += new System.EventHandler(this.hOME_Load);
             this.panel2.ResumeLayout(false);

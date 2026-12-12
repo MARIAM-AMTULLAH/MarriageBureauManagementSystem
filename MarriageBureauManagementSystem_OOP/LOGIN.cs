@@ -1,11 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace MarriageBureauManagementSystem_OOP
@@ -14,6 +7,8 @@ namespace MarriageBureauManagementSystem_OOP
     {
         public static LOGIN instance;
         public Button tb2;
+        private readonly ClientRepository clients = new ClientRepository();
+
         public LOGIN()
         {
             InitializeComponent();
@@ -23,34 +18,62 @@ namespace MarriageBureauManagementSystem_OOP
 
         private void LOGIN_Load(object sender, EventArgs e)
         {
-
-        }
-
-        private void label3_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void panel3_Paint(object sender, PaintEventArgs e)
-        {
-
-        }
-
-        private void button1_Click(object sender, EventArgs e)
-        {
-            hOME home = new hOME();
-            home.Show();
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-            REGISTER register = new REGISTER();
-            register.Show();
+            textBox1.Focus();
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
+        }
 
+        private void panel3_Paint(object sender, PaintEventArgs e)
+        {
+        }
+
+        // SUBMIT
+        private void button1_Click(object sender, EventArgs e)
+        {
+            string username = textBox1.Text.Trim();
+            string password = textBox2.Text;
+
+            if (username.Length == 0 || password.Length == 0)
+            {
+                MessageBox.Show("Please enter your username and password.", "Login",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            Client client = null;
+            if (!UiHelper.Run(() => { client = clients.Login(username, password); })) return;
+
+            if (client == null)
+            {
+                // Same message for a wrong username or a wrong password,
+                // so the screen does not reveal which usernames exist.
+                MessageBox.Show("Incorrect username or password.", "Login",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox2.Clear();
+                textBox2.Focus();
+                return;
+            }
+
+            Session.Start(client);
+            Close();
+        }
+
+        // REGISTER
+        private void button2_Click(object sender, EventArgs e)
+        {
+            // Opened on top of Login (Login is a dialog, so it must not be hidden).
+            using (REGISTER register = new REGISTER())
+            {
+                register.ShowDialog(this);
+            }
+        }
+
+        // BACK
+        private void button3_Click(object sender, EventArgs e)
+        {
+            Close();
         }
     }
 }
